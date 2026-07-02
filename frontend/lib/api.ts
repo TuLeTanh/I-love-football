@@ -1,4 +1,5 @@
 import type {
+  KnockoutBracket,
   Match,
   MatchEvent,
   MatchLineups,
@@ -50,6 +51,9 @@ export const api = {
   getMatchEvents: (id: number) => request<MatchEvent[]>(`/match/${id}/events`),
   getMatchStats: (id: number) => request<MatchStats | null>(`/match/${id}/stats`),
   getMatchLineups: (id: number) => request<MatchLineups>(`/match/${id}/lineups`),
+
+  // Milestone 4 - Knockout bracket
+  getKnockout: (tournamentId: number) => request<KnockoutBracket>(`/knockout/${tournamentId}`),
 };
 
 export { ApiError };

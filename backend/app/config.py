@@ -26,6 +26,14 @@ class Settings(BaseSettings):
     STANDINGS_SYNC_INTERVAL_MINUTES: int = 5
     TEAMS_SYNC_INTERVAL_MINUTES: int = 60
 
+    # Milestone 4: cron live-score polling (giây). Job chạy đều đặn theo interval này nhưng
+    # CHỈ thực sự gọi provider khi DB cho thấy có khả năng đang có trận live (xem
+    # QueryService.has_matches_needing_live_sync) - tránh phí quota free tier (10 req/phút).
+    LIVE_SYNC_INTERVAL_SECONDS: int = 20
+    # Cửa sổ (phút) sau kickoff mà 1 trận vẫn "SCHEDULED" trong DB được coi là có thể đã bắt đầu
+    # nhưng cron 5 phút chưa kịp cập nhật -> vẫn kích hoạt live-sync để bắt trạng thái LIVE sớm.
+    LIVE_SYNC_STALE_WINDOW_MINUTES: int = 180
+
     APP_ENV: str = "development"
 
     @property

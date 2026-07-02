@@ -7,6 +7,7 @@ import clsx from "clsx";
 import { useMatchDetail } from "@/hooks/useMatches";
 import TeamCrest from "@/components/ui/TeamCrest";
 import StatusBadge from "@/components/ui/StatusBadge";
+import AnimatedScore from "@/components/ui/AnimatedScore";
 import MatchTimelineTab from "@/components/match/MatchTimelineTab";
 import MatchStatsTab from "@/components/match/MatchStatsTab";
 import MatchLineupsTab from "@/components/match/MatchLineupsTab";
@@ -68,7 +69,7 @@ export default function MatchDetailPage() {
           <div className="flex shrink-0 flex-col items-center gap-2 px-2">
             <StatusBadge match={match} />
             <div className="font-display text-4xl font-bold tabular-nums text-ink sm:text-5xl">
-              {match.score_home ?? "–"} : {match.score_away ?? "–"}
+              <AnimatedScore value={match.score_home} /> : <AnimatedScore value={match.score_away} />
             </div>
             {match.halftime_score_home !== null && match.halftime_score_away !== null && (
               <span className="text-xs text-ink-faint">

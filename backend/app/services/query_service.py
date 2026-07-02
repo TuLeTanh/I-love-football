@@ -2,11 +2,12 @@
 QueryService: tập hợp các hàm query phục vụ REST endpoints (api/).
 Tách riêng khỏi SyncService vì đây là read-path, không động vào provider.
 """
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session, joinedload
 
+from app.config import settings
 from app.models import Match, MatchStatus, Standing, Tournament
 
 
@@ -25,6 +26,9 @@ class QueryService:
 
     def get_tournament_by_slug(self, slug: str) -> Tournament | None:
         return self.db.scalar(select(Tournament).where(Tournament.slug == slug))
+
+    def get_tournament_by_provider_code(self, provider_code: str) -> Tournament | None:
+        return self.db.scalar(select(Tournament).where(Tournament.provider_code == provider_code))
 
     # ------------------------------------------------------------------ #
     # Matches
@@ -60,6 +64,31 @@ class QueryService:
     def get_match(self, match_id: int) -> Match | None:
         stmt = self._match_query().where(Match.id == match_id)
         return self.db.scalar(stmt)
+
+    def has_matches_needing_live_sync(self, tournament_id: int) -> bool:
+        """Milestone 4: check RẺ (chỉ query DB, không gọi provider) xem tournament này có khả năng
+        đang có trận diễn ra hay không, để cron live-sync quyết định có đáng gọi API hay không.
+
+        True khi có ít nhất 1 trận:
+          - đang LIVE/HALFTIME trong DB (chắc chắn cần refresh liên tục), HOẶC
+          - đã qua giờ kickoff trong vòng LIVE_SYNC_STALE_WINDOW_MINUTES nhưng DB vẫn ghi SCHEDULED
+            (tức là cron 5 phút thường chưa kịp cập nhật status -> cần check ngay).
+        """
+        now = datetime.now(timezone.utc)
+        stale_since = now - timedelta(minutes=settings.LIVE_SYNC_STALE_WINDOW_MINUTES)
+
+        stmt = select(Match.id).where(
+            Match.tournament_id == tournament_id,
+            (
+                Match.status.in_([MatchStatus.LIVE, MatchStatus.HALFTIME])
+                | (
+                    (Match.status == MatchStatus.SCHEDULED)
+                    & (Match.kickoff <= now)
+                    & (Match.kickoff >= stale_since)
+                )
+            ),
+        ).limit(1)
+        return self.db.scalar(stmt) is not None
 
     # ------------------------------------------------------------------ #
     # Standings

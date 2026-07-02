@@ -134,3 +134,23 @@ export interface MatchLineups {
   home: TeamLineup;
   away: TeamLineup;
 }
+
+// ─── Milestone 4: Knockout bracket ─────────────────────────────────────────────
+
+export interface KnockoutSlot {
+  home_label: string;
+  away_label: string;
+}
+
+export interface KnockoutRound {
+  stage: string;
+  label: string;
+  matches: Match[];
+  slots: KnockoutSlot[];
+}
+
+export interface KnockoutBracket {
+  tournament_id: number;
+  is_projected: boolean;
+  rounds: KnockoutRound[];
+}

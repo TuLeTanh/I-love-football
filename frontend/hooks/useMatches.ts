@@ -68,3 +68,15 @@ export function useMatchLineups(matchId: number) {
     staleTime: 5 * 60_000, // lineups thay đổi rất ít
   });
 }
+
+// ─── Milestone 4: Knockout bracket ────────────────────────────────────────────
+
+export function useKnockout(tournamentId: number) {
+  return useQuery({
+    queryKey: ["knockout", tournamentId],
+    queryFn: () => api.getKnockout(tournamentId),
+    // Bracket thật hiếm khi đổi ngay lập tức (mỗi vòng cách nhau nhiều ngày), 5 phút là đủ mượt
+    // mà không tốn request - khớp Redis TTL standings trong Backend PRD.
+    refetchInterval: 5 * 60_000,
+  });
+}

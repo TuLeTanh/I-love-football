@@ -141,3 +141,28 @@ class TeamLineupOut(BaseModel):
 class MatchLineupsOut(BaseModel):
     home: TeamLineupOut
     away: TeamLineupOut
+
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Milestone 4: Knockout bracket schemas
+# ──────────────────────────────────────────────────────────────────────────────
+
+class KnockoutSlotOut(BaseModel):
+    """1 cặp đấu MOCK (chưa có fixture thật) - dùng khi is_projected=True.
+    Chỉ có label mô tả (vd 'Winner Group A'), chưa có team/score thật."""
+
+    home_label: str
+    away_label: str
+
+
+class KnockoutRoundOut(BaseModel):
+    stage: str          # LAST_16 | QUARTER_FINALS | SEMI_FINALS | THIRD_PLACE | FINAL ...
+    label: str           # tên hiển thị, vd "Quarter-Finals"
+    matches: list[MatchOut] = []       # data thật, populated khi is_projected=False
+    slots: list[KnockoutSlotOut] = []  # data mock, populated khi is_projected=True
+
+
+class KnockoutBracketOut(BaseModel):
+    tournament_id: int
+    is_projected: bool  # True = bracket mock/dự đoán vì giải chưa vào knockout thật
+    rounds: list[KnockoutRoundOut]

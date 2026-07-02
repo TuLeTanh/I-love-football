@@ -3,6 +3,7 @@ import { MapPin } from "lucide-react";
 import type { Match } from "@/types";
 import TeamCrest from "@/components/ui/TeamCrest";
 import StatusBadge from "@/components/ui/StatusBadge";
+import AnimatedScore from "@/components/ui/AnimatedScore";
 import clsx from "clsx";
 
 export default function MatchCard({ match }: { match: Match }) {
@@ -73,7 +74,7 @@ function TeamRow({
             highlight ? "text-pitch-400" : "text-ink",
           )}
         >
-          {score}
+          <AnimatedScore value={score} />
         </span>
       )}
     </div>

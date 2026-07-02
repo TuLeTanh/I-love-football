@@ -136,6 +136,16 @@ class SyncService:
         return tournament
 
     # ------------------------------------------------------------------ #
+    # Milestone 4: live score sync (cron 15-30s, chỉ gọi khi cần - xem jobs/scheduler.py)
+    # ------------------------------------------------------------------ #
+    def sync_live_matches(self, competition_code: str) -> Tournament:
+        """Đồng bộ nhanh chỉ các trận đang live. football-data.org hỗ trợ filter
+        status=LIVE (gộp cả IN_PLAY + PAUSED phía provider), nên tái dùng thẳng sync_matches
+        với filter này - không cần đổi normalizer/model.
+        """
+        return self.sync_matches(competition_code, status="LIVE")
+
+    # ------------------------------------------------------------------ #
     # Standings
     # ------------------------------------------------------------------ #
     def sync_standings(self, competition_code: str) -> Tournament:
