@@ -21,7 +21,7 @@ app/
 ├── services/
 │   ├── sync_service.py   # Gọi provider -> normalize -> upsert DB
 │   └── query_service.py  # Query DB phục vụ REST endpoints
-├── api/                   # Router: tournaments, matches, standings, sync
+├── api/                   # Router: tournaments, matches, standings, knockout, sync, news, stats, search
 └── jobs/
     └── scheduler.py       # Cron đơn giản (APScheduler) fetch lại data mỗi vài phút
 ```
@@ -86,6 +86,18 @@ curl http://localhost:8000/match/1
 
 # Bảng xếp hạng (group theo group/stage, đã sort theo position)
 curl http://localhost:8000/standing/1
+
+# Bracket knockout (Milestone 4)
+curl http://localhost:8000/knockout/1
+
+# Tin tức qua RSS (Milestone 5) — mặc định Google News RSS theo tên giải, không cần API key
+curl http://localhost:8000/news/1
+
+# Top scorer / assist / clean sheet / cards, tổng hợp từ mock events (Milestone 5)
+curl http://localhost:8000/stats/1
+
+# Search global: team + player (Milestone 5)
+curl "http://localhost:8000/search?q=brazil"
 ```
 
 ## Thêm giải đấu mới (Milestone 6, nhưng đã chuẩn bị sẵn từ M1)
@@ -111,10 +123,11 @@ curl http://localhost:8000/standing/1
 - Nếu sau này đổi provider (API-Football/Sportmonks), chỉ cần viết class mới implement
   `BaseFootballProvider` + normalizer riêng — `SyncService`, models, và REST endpoints giữ nguyên.
 
-## Việc chưa làm ở Milestone 1 (để Milestone sau)
+## Việc chưa làm (còn lại cho Milestone 6)
 
-- Match Event / Match Stats / Lineup (mock_provider) — Milestone 3.
-- Knockout bracket — Milestone 4.
-- Redis cache, WebSocket realtime — Milestone 4/6.
-- News Service — Milestone 5.
+- Redis cache thật cho News/Stats (hiện đang cache in-process, TTL cấu hình qua `NEWS_CACHE_TTL_MINUTES`
+  / `STATS_CACHE_TTL_MINUTES` trong `.env` — xem TODO trong `services/news_service.py` và `stats_service.py`).
+- WebSocket realtime (Socket.io) — hiện đang polling.
+- Player/MatchEvent thật xuống DB khi có ngân sách đổi provider trả phí (API-Football...) — hiện
+  Stats (Milestone 5) tổng hợp từ mock events deterministic, không cần bảng riêng ở giai đoạn mock.
 - Alembic migration scripts thật (hiện dùng `create_all` cho nhanh ở giai đoạn dev).

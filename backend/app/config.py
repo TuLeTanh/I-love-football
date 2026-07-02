@@ -34,6 +34,16 @@ class Settings(BaseSettings):
     # nhưng cron 5 phút chưa kịp cập nhật -> vẫn kích hoạt live-sync để bắt trạng thái LIVE sớm.
     LIVE_SYNC_STALE_WINDOW_MINUTES: int = 180
 
+    # Milestone 5: News (RSS) — mặc định dùng Google News RSS search theo tên giải đấu
+    # (không cần API key, không scrape, đúng PRD "Backend sẽ lấy RSS hoặc News API").
+    # Muốn thêm feed cố định (BBC Sport, ESPN...) thì điền URL RSS vào đây, phân tách bởi dấu phẩy.
+    NEWS_EXTRA_FEEDS: str = ""
+    NEWS_CACHE_TTL_MINUTES: int = 30
+
+    # Milestone 5: Stats — cache kết quả tổng hợp (top scorer/assist/...) trong process,
+    # tránh phải lặp lại toàn bộ mock events mỗi request. Xem services/stats_service.py.
+    STATS_CACHE_TTL_MINUTES: int = 15
+
     APP_ENV: str = "development"
 
     @property

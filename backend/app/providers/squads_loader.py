@@ -81,6 +81,31 @@ def get_squad(team_name: str) -> list[dict] | None:
     ]
 
 
+def search_players(query: str, limit: int = 8) -> list[dict]:
+    """
+    Milestone 5: search cầu thủ theo tên (substring, không phân biệt hoa/thường/dấu)
+    trên toàn bộ data thật World Cup 2026, không giới hạn theo tournament — dùng cho
+    ô search global ở Header.
+    Trả về [{name, team, position}], team là tên hiển thị trong wc_squads.json (tiếng Anh).
+    """
+    key = _norm(query)
+    if not key:
+        return []
+
+    results: list[dict] = []
+    for team_name, raw_players in _load_raw().items():
+        for p in raw_players:
+            if key in _norm(p["name"]):
+                results.append({
+                    "name": p["name"],
+                    "team": team_name,
+                    "position": _POSITION_MAP.get(p["position"], "MID"),
+                })
+                if len(results) >= limit:
+                    return results
+    return results
+
+
 def check_team_name_coverage(team_names: list[str]) -> list[str]:
     """
     Chạy thử với list tên đội thật lấy từ football-data.org

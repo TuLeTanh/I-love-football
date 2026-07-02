@@ -154,3 +154,50 @@ export interface KnockoutBracket {
   is_projected: boolean;
   rounds: KnockoutRound[];
 }
+
+// ─── Milestone 5: News, Stats, Search ──────────────────────────────────────────
+
+export interface NewsItem {
+  title: string;
+  thumbnail: string | null;
+  source: string;
+  url: string;
+  published: string | null;
+}
+
+export interface PlayerStat {
+  name: string;
+  team: string;
+  goals: number;
+  assists: number;
+  yellow_cards: number;
+  red_cards: number;
+  clean_sheets: number;
+  appearances: number;
+}
+
+export interface TournamentStats {
+  top_scorers: PlayerStat[];
+  top_assists: PlayerStat[];
+  clean_sheets: PlayerStat[];
+  most_cards: PlayerStat[];
+  matches_counted: number;
+}
+
+export interface TeamSearchResult {
+  name: string;
+  short_name: string | null;
+  crest: string | null;
+  tournament_id: number;
+}
+
+export interface PlayerSearchResult {
+  name: string;
+  team: string;
+  position: string;
+}
+
+export interface SearchResults {
+  teams: TeamSearchResult[];
+  players: PlayerSearchResult[];
+}

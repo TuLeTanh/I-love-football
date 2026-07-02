@@ -166,3 +166,52 @@ class KnockoutBracketOut(BaseModel):
     tournament_id: int
     is_projected: bool  # True = bracket mock/dự đoán vì giải chưa vào knockout thật
     rounds: list[KnockoutRoundOut]
+
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Milestone 5: News (RSS), Stats, Search
+# ──────────────────────────────────────────────────────────────────────────────
+
+class NewsItemOut(BaseModel):
+    title: str
+    thumbnail: str | None = None
+    source: str
+    url: str
+    published: str | None = None  # raw RSS pubDate string, format ở frontend
+
+
+class PlayerStatOut(BaseModel):
+    name: str
+    team: str
+    goals: int = 0
+    assists: int = 0
+    yellow_cards: int = 0
+    red_cards: int = 0
+    clean_sheets: int = 0
+    appearances: int = 0
+
+
+class TournamentStatsOut(BaseModel):
+    top_scorers: list[PlayerStatOut]
+    top_assists: list[PlayerStatOut]
+    clean_sheets: list[PlayerStatOut]
+    most_cards: list[PlayerStatOut]
+    matches_counted: int
+
+
+class TeamSearchOut(BaseModel):
+    name: str
+    short_name: str | None = None
+    crest: str | None = None
+    tournament_id: int
+
+
+class PlayerSearchOut(BaseModel):
+    name: str
+    team: str
+    position: str
+
+
+class SearchResultsOut(BaseModel):
+    teams: list[TeamSearchOut]
+    players: list[PlayerSearchOut]

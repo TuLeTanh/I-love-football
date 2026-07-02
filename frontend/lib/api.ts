@@ -4,9 +4,12 @@ import type {
   MatchEvent,
   MatchLineups,
   MatchStats,
+  NewsItem,
+  SearchResults,
   StandingGroup,
   Tournament,
   TournamentDetail,
+  TournamentStats,
 } from "@/types";
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
@@ -54,6 +57,11 @@ export const api = {
 
   // Milestone 4 - Knockout bracket
   getKnockout: (tournamentId: number) => request<KnockoutBracket>(`/knockout/${tournamentId}`),
+
+  // Milestone 5 - News, Stats, Search
+  getNews: (tournamentId: number) => request<NewsItem[]>(`/news/${tournamentId}`),
+  getStats: (tournamentId: number) => request<TournamentStats>(`/stats/${tournamentId}`),
+  search: (q: string) => request<SearchResults>(`/search?q=${encodeURIComponent(q)}`),
 };
 
 export { ApiError };

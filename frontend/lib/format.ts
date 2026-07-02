@@ -18,6 +18,14 @@ export function formatKickoffDate(iso: string): string {
   return d.toLocaleDateString("en-GB", { weekday: "short", day: "2-digit", month: "short" });
 }
 
+// Milestone 5: format pubDate RSS (RFC 822 string) -> "2 Jul" hoặc rỗng nếu không parse được.
+export function formatPublishedDate(raw: string | null): string {
+  if (!raw) return "";
+  const d = new Date(raw);
+  if (Number.isNaN(d.getTime())) return "";
+  return d.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+}
+
 export function parseForm(form: string | null): ("W" | "D" | "L")[] {
   if (!form) return [];
   return form
